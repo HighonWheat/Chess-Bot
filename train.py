@@ -53,7 +53,13 @@ def train_from_pgn(pgn_path, max_games=500, learning_rate=0.05):
 
 if __name__ == "__main__":
     data_dir = Path(__file__).parent / "data"
-    for pgn_name in ("Carlsen.pgn", "Nakamura.pgn"):
+    pgn_files = ("Carlsen.pgn", "Nakamura.pgn")
+    if not any((data_dir / name).exists() for name in pgn_files):
+        data_dir = data_dir / "sample"
+        print("Using the bundled 24-game sample.")
+    elif not all((data_dir / name).is_file() for name in pgn_files):
+        raise FileNotFoundError("Provide both Carlsen.pgn and Nakamura.pgn in data/ or remove both to use the sample.")
+    for pgn_name in pgn_files:
         train_from_pgn(data_dir / pgn_name, max_games=500, learning_rate=0.05)
 
 

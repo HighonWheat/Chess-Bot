@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 venv/
 .env
+
+# Keep the full training collections local.
+/data/Carlsen.pgn
+/data/Nakamura.pgn
